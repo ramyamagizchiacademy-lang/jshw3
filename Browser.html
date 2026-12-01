@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Browser Storage </title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            padding: 30px;
+            background-color: white;
+            color: black;
+        }
+
+        .box {
+            border: 1px solid gray;
+            padding: 20px;
+            margin: 20px auto;
+            width: 350px;
+            border-radius: 10px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .dark {
+            background-color: black;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Browser Storage Examples</h1>
+
+    <!-- LOCAL STORAGE -->
+
+    <div class="box">
+
+        <h2>1. LocalStorage</h2>
+
+        <input type="text" id="username"
+        placeholder="Enter Your Name">
+
+        <button onclick="saveName()">Save Name</button>
+
+        <h3 id="display"></h3>
+
+    </div>
+
+
+    <!-- SESSION STORAGE -->
+
+    <div class="box">
+
+        <h2>2. SessionStorage</h2>
+
+        <h3 id="count">0</h3>
+
+        <button onclick="increase()">Click Me</button>
+
+    </div>
+
+
+    <!-- COOKIES -->
+
+    <div class="box">
+
+        <h2>3. Cookies</h2>
+
+        <button onclick="changeTheme()">Change Theme</button>
+
+        <h3 id="theme"></h3>
+
+    </div>
+
+
+    <script>
+
+        // LOCAL STORAGE
+
+        let savedName = localStorage.getItem("name");
+
+        if (savedName) {
+            document.getElementById("display").innerHTML =
+                "Welcome " + savedName;
+        }
+
+        function saveName() {
+
+            let name = document.getElementById("username").value;
+
+            localStorage.setItem("name", name);
+
+            document.getElementById("display").innerHTML =
+                "Welcome " + name;
+
+        }
+
+
+        // SESSION STORAGE
+
+        let counter = sessionStorage.getItem("count");
+
+        if (counter === null) {
+            counter = 0;
+        }
+
+        document.getElementById("count").innerHTML = counter;
+
+        function increase() {
+
+            counter++;
+
+            sessionStorage.setItem("count", counter);
+
+            document.getElementById("count").innerHTML = counter;
+
+        }
+
+
+        // COOKIES
+
+        function setCookie(name, value) {
+
+            document.cookie =
+                name + "=" + value + "; path=/; max-age=86400";
+
+        }
+
+        function getCookie(name) {
+
+            let cookies = document.cookie.split("; ");
+
+            for (let cookie of cookies) {
+
+                let parts = cookie.split("=");
+
+                if (parts[0] === name) {
+                    return parts[1];
+                }
+
+            }
+
+            return "";
+
+        }
+
+        function applyTheme(theme) {
+
+            if (theme === "dark") {
+
+                document.body.classList.add("dark");
+
+            } else {
+
+                document.body.classList.remove("dark");
+
+            }
+
+            document.getElementById("theme").innerHTML =
+                "Current Theme: " + theme;
+
+        }
+
+        function changeTheme() {
+
+            let currentTheme = getCookie("theme");
+
+            let newTheme =
+                currentTheme === "dark" ? "light" : "dark";
+
+            setCookie("theme", newTheme);
+
+            applyTheme(newTheme);
+
+        }
+
+        // Page Reload Theme
+
+        let savedTheme = getCookie("theme");
+
+        if (savedTheme === "") {
+            savedTheme = "light";
+        }
+
+        applyTheme(savedTheme);
+
+    </script>
+
+</body>
+</html>
